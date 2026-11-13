@@ -30,12 +30,15 @@
       (function () {
         try {
           var stored = localStorage.getItem('willfred-theme')
-          var theme =
-            stored === 'dark' || stored === 'light'
-              ? stored
-              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          var theme = 'light'
+
+          if (stored === 'dark' || stored === 'light') {
+            theme = stored
+          } else if (prefersDark) {
+            theme = 'dark'
+          }
+
           document.documentElement.dataset.theme = theme
           var meta = document.querySelector('meta[name="theme-color"]')
           if (meta) meta.setAttribute('content', theme === 'dark' ? '#191a18' : '#f4f1ea')
