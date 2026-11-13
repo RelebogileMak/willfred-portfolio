@@ -28,7 +28,7 @@ export function Hero() {
       </figure>
       <div className="hero-content reveal-up delay-1">
         <p className="hero-kicker">Hello, I am</p>
-        <h1 id="hero-title">Willfred<br /><em>Makgato</em><span className="accent-dot">.</span></h1>
+        <h1 id="hero-title">Willfred<br />Makgato<span className="accent-dot">.</span></h1>
         <p className="hero-summary">A full-stack developer building clear, useful products from the first interface to the final API.</p>
         <a className="text-link" href="#work">See selected work <ArrowUpRight size={18} /></a>
       </div>
