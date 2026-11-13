@@ -4,16 +4,21 @@
   background: #f4f1ea;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color-scheme: light;
   --bg: #f4f1ea;
   --surface: #ebe7dd;
   --ink: #161716;
-  --muted: #77766f;
+  /* 5.04:1 on --bg, 4.60:1 on --surface — clears WCAG AA for body copy. */
+  --muted: #68675f;
   --line: rgba(22, 23, 22, 0.17);
   --soft-line: rgba(22, 23, 22, 0.08);
   --lime: #b6d43e;
   --violet: #b6addd;
   --coral: #ee8e73;
+  /* Ink used on the coloured project panels, plus its inverse for hover states.
+     Both are fixed: those panels keep light backgrounds in either theme. */
   --card-ink: #22251d;
+  --card-ink-contrast: #f4f1ea;
 }
 
 :root[data-theme='dark'] {
@@ -25,13 +30,16 @@
   --muted: #aaa99f;
   --line: rgba(242, 240, 233, 0.2);
   --soft-line: rgba(242, 240, 233, 0.1);
-  --card-ink: #f2f0e9;
+  color-scheme: dark;
+  /* --card-ink is intentionally NOT overridden here: the lime/violet/coral panels
+     keep their light backgrounds in dark mode, so the ink on them must stay dark. */
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); transition: background 180ms ease, color 180ms ease; }
 a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 button { color: inherit; font: inherit; }
 
 .site-shell { min-height: 100vh; }
@@ -100,7 +108,7 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .project-visual.lime { background: var(--lime); }
 .project-visual.violet { background: var(--violet); }
 .project-visual.coral { background: var(--coral); }
-.project-number { position: relative; z-index: 1; font-family: 'DM Mono', monospace; font-size: .72rem; }
+.project-number { position: relative; z-index: 1; color: var(--card-ink); font-family: 'DM Mono', monospace; font-size: .72rem; }
 .visual-window { position: absolute; width: 74%; height: 67%; left: 14%; bottom: -1rem; padding: 1rem; background: rgba(22, 23, 22, .88); transform: rotate(-5deg); box-shadow: 1rem 1rem 0 rgba(22, 23, 22, .11); }
 .window-bar { display: flex; gap: .3rem; margin-bottom: 1.5rem; }
 .window-bar i { display: block; width: .35rem; height: .35rem; border-radius: 50%; background: var(--lime); }
@@ -114,7 +122,7 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .project-info p { margin-bottom: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
 .project-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .tag-list { display: flex; flex-wrap: wrap; gap: .35rem; }
-.tag-list span { padding: .3rem .45rem; border: 1px solid var(--line); color: var(--muted); font-family: 'DM Mono', monospace; font-size: .58rem; }
+.tag-list span { padding: .3rem .45rem; border: 1px solid var(--line); color: var(--muted); font-family: 'DM Mono', monospace; font-size: .66rem; }
 .project-preview-button { display: inline-flex; align-items: center; gap: .4rem; flex: 0 0 auto; border: 1px solid var(--line); background: transparent; padding: .55rem .65rem; cursor: pointer; font-family: 'DM Mono', monospace; font-size: .6rem; text-transform: uppercase; letter-spacing: .04em; transition: background 160ms ease, color 160ms ease; }
 .project-preview-button:hover, .project-preview-button:focus-visible { background: var(--ink); color: var(--bg); }
 .project-dialog { width: min(54rem, calc(100vw - 2rem)); max-width: none; max-height: min(90svh, 52rem); padding: 0; overflow: auto; border: 1px solid var(--line); background: var(--bg); color: var(--ink); box-shadow: 1rem 1rem 0 rgba(22, 23, 22, .16); }
@@ -127,7 +135,7 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .project-dialog-topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .project-dialog-topline .eyebrow { color: var(--card-ink); font-size: .6rem; }
 .project-dialog-close { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid rgba(22, 23, 22, .4); background: transparent; color: var(--card-ink); cursor: pointer; }
-.project-dialog-close:hover, .project-dialog-close:focus-visible { background: var(--card-ink); color: var(--bg); }
+.project-dialog-close:hover, .project-dialog-close:focus-visible { background: var(--card-ink); color: var(--card-ink-contrast); }
 .project-dialog-window { position: absolute; width: 82%; height: 55%; left: 9%; top: 31%; padding: 1.2rem; background: rgba(22, 23, 22, .91); box-shadow: 1rem 1rem 0 rgba(22, 23, 22, .12); transform: rotate(-4deg); }
 .project-dialog-window .window-bar { margin-bottom: 2rem; }
 .project-dialog-window .visual-block { height: 3.5rem; }
@@ -143,7 +151,7 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .github-layout { display: grid; clear: both; width: min(100%, 56rem); grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: 2rem; align-items: center; }
 .github-layout .section-note { margin: 2rem 0; }
 .github-panel { padding: 1.5rem; border: 1px solid var(--line); background: var(--surface); }
-.github-panel-head, .github-panel-foot { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .6rem; text-transform: uppercase; letter-spacing: .06em; }
+.github-panel-head, .github-panel-foot { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
 .github-panel-head { gap: 1rem; margin-bottom: 1.5rem; }
 .github-panel-head a { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; text-transform: none; letter-spacing: 0; }
 .github-chart-scroll { width: 100%; }
@@ -156,6 +164,16 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .contact-links { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .78rem; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-left: 22%; border-top: 1px solid var(--line); color: var(--muted); font-family: 'DM Mono', monospace; font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; }
 .footer a { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink); }
+
+/* Native <dialog> blocks pointer events but not background scroll. */
+body.dialog-open { overflow: hidden; }
+.github-chart-fallback { margin: 0; padding: 2.5rem 1.25rem; border: 1px dashed var(--line); color: var(--muted); font-size: .82rem; line-height: 1.6; text-align: center; }
+.github-chart-fallback a { color: var(--ink); border-bottom: 1px solid var(--ink); }
+.error-fallback { display: grid; place-items: center; align-content: center; gap: 1rem; min-height: 100svh; padding: 2rem; text-align: center; }
+.error-fallback h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1; letter-spacing: -.03em; }
+.error-fallback p { max-width: 32rem; margin: 0; color: var(--muted); line-height: 1.7; }
+.error-fallback a, .error-fallback button { display: inline-flex; align-items: center; border: 1px solid var(--line); background: transparent; padding: .7rem 1rem; font-family: 'DM Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+.error-fallback a:hover, .error-fallback button:hover { background: var(--ink); color: var(--bg); }
 
 .reveal-up { animation: reveal-up 700ms both; }
 .delay-1 { animation-delay: 120ms; }

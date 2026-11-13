@@ -18,8 +18,32 @@
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#191a18" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f1ea" />
+
+    <!--
+      Theme bootstrap: must run before the first paint, otherwise a returning
+      dark-mode visitor sees a flash of the light palette. Keep the storage key in
+      sync with src/hooks/useTheme.ts (THEME_STORAGE_KEY).
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('willfred-theme')
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#191a18' : '#f4f1ea')
+        } catch (error) {
+          // Storage or matchMedia unavailable: the light default still applies.
+        }
+      })()
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -43,7 +67,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- Only the weights the stylesheet actually uses: DM Sans 400/600, DM Mono 400, Space Grotesk 600/700. -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
