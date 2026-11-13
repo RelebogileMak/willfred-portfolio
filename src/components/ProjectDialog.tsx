@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import type { MouseEvent } from 'react'
 import { ExternalLink, X } from 'lucide-react'
 import type { Project } from '../types'
 import { WindowMockup } from './WindowMockup'
@@ -30,19 +29,11 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
     return () => document.body.classList.remove('dialog-open')
   }, [project])
 
-  // Clicking the backdrop lands on the dialog element itself, never on its content.
-  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget) {
-      dialogRef.current?.close()
-    }
-  }
-
   return (
     <dialog
       className="project-dialog"
       ref={dialogRef}
       aria-labelledby="project-dialog-title"
-      onClick={handleBackdropClick}
       onClose={onClose}
     >
       {project && (
