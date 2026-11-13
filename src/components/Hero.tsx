@@ -5,7 +5,7 @@ export function Hero() {
     <section className="hero section-pad" aria-labelledby="hero-title">
       <div className="hero-meta reveal-up">
         <span className="eyebrow">01 / INTRODUCTION</span>
-        <span className="location">Based anywhere good work happens</span>
+        <span className="location">Pretoria, South Africa</span>
       </div>
       <figure className="hero-portrait reveal-up delay-1">
         <picture>
