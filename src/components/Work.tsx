@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../types'
-import { projects } from '../content'
+import { contact, projects } from '../content'
 import { SectionIntro } from './SectionIntro'
 import { ProjectCard } from './ProjectCard'
 import { ProjectDialog } from './ProjectDialog'
@@ -13,13 +14,23 @@ export function Work() {
       <SectionIntro eyebrow="03 / SELECTED WORK" index="Built with intent" />
       <div className="section-heading-row">
         <h2 id="work-title">Projects in<br /><span>progress.</span></h2>
-        <p className="section-note">A growing collection of full-stack experiments and products. Each project will become a case study with the problem, process, and result in view.</p>
+        <p className="section-note">The first case studies are being built now. Each one will show the problem, the process, and the result once the work is real.</p>
       </div>
-      <div className="project-list">
-        {projects.map((project) => (
-          <ProjectCard key={project.number} project={project} onQuickView={setSelectedProject} />
-        ))}
-      </div>
+      {projects.length > 0 ? (
+        <div className="project-list">
+          {projects.map((project) => (
+            <ProjectCard key={project.number} project={project} onQuickView={setSelectedProject} />
+          ))}
+        </div>
+      ) : (
+        <div className="project-empty">
+          <span className="eyebrow">IN PROGRESS</span>
+          <p>No case studies are published yet. I am building the first one now, and it will appear here when it is ready.</p>
+          <a className="text-link" href={contact.github} target="_blank" rel="noreferrer">
+            Follow the build on GitHub <ArrowUpRight size={18} />
+          </a>
+        </div>
+      )}
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   )
