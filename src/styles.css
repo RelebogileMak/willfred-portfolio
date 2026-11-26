@@ -155,8 +155,9 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .github-panel-head, .github-panel-foot { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
 .github-panel-head { gap: 1rem; margin-bottom: 1.5rem; }
 .github-panel-head a { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; text-transform: none; letter-spacing: 0; }
-.github-chart-scroll { width: 100%; }
-.github-chart { display: block; width: 100%; max-width: 663px; height: auto; }
+.github-contribution-total { display: flex; min-height: 7rem; flex-direction: column; justify-content: center; gap: .35rem; }
+.github-contribution-total strong { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: .95; letter-spacing: -.06em; }
+.github-contribution-total > span { color: var(--muted); font-family: 'DM Mono', monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
 .github-panel-foot { margin: .9rem 0 0; text-transform: none; letter-spacing: 0; }
 
 .contact-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8vw; }
