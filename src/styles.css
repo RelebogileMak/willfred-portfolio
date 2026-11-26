@@ -149,16 +149,31 @@ h2 { margin-bottom: 1.4rem; font-size: clamp(2.6rem, 5vw, 5.5rem); line-height: 
 .project-dialog-details li { display: flex; gap: .65rem; color: var(--muted); font-size: .82rem; line-height: 1.5; }
 .project-dialog-details li::before { content: ''; width: .4rem; height: .4rem; flex: 0 0 auto; margin-top: .35rem; background: var(--lime); }
 
-.github-layout { display: grid; clear: both; width: min(100%, 56rem); grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: 2rem; align-items: center; }
-.github-layout .section-note { margin: 2rem 0; }
+.github-layout { display: grid; clear: both; width: min(100%, 56rem); gap: 1.75rem; }
 .github-panel { padding: 1.5rem; border: 1px solid var(--line); background: var(--surface); }
-.github-panel-head, .github-panel-foot { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
-.github-panel-head { gap: 1rem; margin-bottom: 1.5rem; }
+.github-panel-head, .github-panel-foot, .github-legend { display: flex; align-items: center; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
+.github-panel-head { justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .github-panel-head a { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; text-transform: none; letter-spacing: 0; }
-.github-contribution-total { display: flex; min-height: 7rem; flex-direction: column; justify-content: center; gap: .35rem; }
-.github-contribution-total strong { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: .95; letter-spacing: -.06em; }
-.github-contribution-total > span { color: var(--muted); font-family: 'DM Mono', monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
-.github-panel-foot { margin: .9rem 0 0; text-transform: none; letter-spacing: 0; }
+.github-figure { margin: 0; }
+.github-calendar-scroll { overflow-x: auto; }
+.github-calendar { display: grid; grid-template-columns: auto max-content; grid-template-rows: auto auto; column-gap: .45rem; width: max-content; min-width: 100%; }
+.github-months, .github-weeks { display: grid; grid-auto-flow: column; grid-auto-columns: .72rem; gap: 3px; }
+.github-months { grid-column: 2; grid-row: 1; height: .9rem; margin-bottom: .35rem; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .04em; text-transform: uppercase; }
+.github-months span { overflow: visible; white-space: nowrap; }
+.github-dow { display: grid; grid-column: 1; grid-row: 2; grid-template-rows: repeat(7, .72rem); gap: 3px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .55rem; line-height: .72rem; }
+.github-weeks { grid-column: 2; grid-row: 2; }
+.github-week { display: grid; grid-template-rows: repeat(7, .72rem); gap: 3px; }
+.github-day { display: block; width: .72rem; height: .72rem; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.github-day[data-level='1'] { background: color-mix(in srgb, var(--lime) 40%, var(--surface)); }
+.github-day[data-level='2'] { background: color-mix(in srgb, var(--lime) 62%, var(--surface)); }
+.github-day[data-level='3'] { background: color-mix(in srgb, var(--lime) 82%, var(--surface)); }
+.github-day[data-level='4'] { background: var(--lime); }
+.github-day-outside { background: transparent; }
+.github-panel-foot { justify-content: flex-start; gap: .55rem; margin: 1rem 0 0; }
+.github-panel-foot strong { color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600; letter-spacing: -.04em; text-transform: none; }
+.github-legend { justify-content: flex-end; gap: .28rem; margin-top: .85rem; font-size: .58rem; }
+.github-legend .github-day { width: .62rem; height: .62rem; }
+.github-calendar-status { margin: 0; min-height: 7rem; display: flex; align-items: center; color: var(--muted); font-family: 'DM Mono', monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
 
 .contact-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8vw; }
 .contact-side { max-width: 26rem; padding-top: .7rem; }
@@ -191,7 +206,7 @@ body.dialog-open { overflow: hidden; }
   .project-preview-button { gap: .3rem; padding: .4rem .5rem; font-size: .55rem; }.project-preview-button svg { display: block; width: .8rem; height: .8rem; }
   .side-rail { position: absolute; width: auto; inset: 1.2rem auto auto 1.2rem; padding: 0; border: 0; }.side-rail .rail-copy, .side-rail .rail-socials { display: none; }.monogram { width: 3rem; height: 3rem; font-size: .82rem; }
   .topbar { left: 0; padding: 1.2rem 1.2rem; gap: .7rem; }.mobile-brand { display: block; margin-right: auto; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; }.mobile-brand span { color: var(--lime); }.menu-button { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); background: transparent; cursor: pointer; }.site-nav { position: absolute; top: 4.4rem; right: 1.2rem; display: none; flex-direction: column; align-items: stretch; gap: 0; min-width: 12rem; padding: .6rem; border: 1px solid var(--line); background: var(--bg); box-shadow: .7rem .7rem 0 var(--soft-line); }.site-nav.is-open { display: flex; }.site-nav a { padding: .7rem; }.theme-toggle { padding: .62rem; }.theme-toggle span { display: none; }
-  main { margin-left: 0; }.section-pad { padding: 5rem 1.2rem; }.hero { min-height: 100svh; display: flex; flex-direction: column; gap: 2rem; padding-top: 8.5rem; }.hero-meta { flex-direction: row; align-items: flex-start; justify-content: space-between; }.hero-content { margin-top: auto; padding-bottom: 1rem; }.hero-portrait { order: 3; width: min(100%, 25rem); aspect-ratio: .78; margin: 0 auto; }.hero-portrait img { object-position: center 16%; }.hero-summary { font-size: .95rem; }.hero-mark { right: 1rem; bottom: 5rem; font-size: 11rem; }.scroll-note { order: 4; }.section-intro { margin-bottom: 2rem; }.about-layout, .github-layout, .contact-layout { display: block; }.about-layout h2, .github-layout h2, .contact-layout h2 { margin-bottom: 2rem; }.about-copy { padding-top: 0; }.section-heading-row { display: block; margin-bottom: 2rem; }.section-heading-row h2 { margin-bottom: 2rem; }.project-list { display: block; }.project-card { min-height: 0; margin-bottom: 1rem; }.project-visual { min-height: 15rem; }.github-layout .section-note { margin: 0 0 1.5rem; }.github-panel { margin-top: 3rem; padding: 1rem; }.contact-side { padding-top: 0; }.footer { display: grid; margin-left: 0; padding: 2rem 1.2rem; }.footer span:nth-child(2) { order: 3; }
+  main { margin-left: 0; }.section-pad { padding: 5rem 1.2rem; }.hero { min-height: 100svh; display: flex; flex-direction: column; gap: 2rem; padding-top: 8.5rem; }.hero-meta { flex-direction: row; align-items: flex-start; justify-content: space-between; }.hero-content { margin-top: auto; padding-bottom: 1rem; }.hero-portrait { order: 3; width: min(100%, 25rem); aspect-ratio: .78; margin: 0 auto; }.hero-portrait img { object-position: center 16%; }.hero-summary { font-size: .95rem; }.hero-mark { right: 1rem; bottom: 5rem; font-size: 11rem; }.scroll-note { order: 4; }.section-intro { margin-bottom: 2rem; }.about-layout, .github-layout, .contact-layout { display: block; }.about-layout h2, .github-layout h2, .contact-layout h2 { margin-bottom: 2rem; }.about-copy { padding-top: 0; }.section-heading-row { display: block; margin-bottom: 2rem; }.section-heading-row h2 { margin-bottom: 2rem; }.project-list { display: block; }.project-card { min-height: 0; margin-bottom: 1rem; }.project-visual { min-height: 15rem; }.github-panel { margin-top: 0; padding: 1rem; }.contact-side { padding-top: 0; }.footer { display: grid; margin-left: 0; padding: 2rem 1.2rem; }.footer span:nth-child(2) { order: 3; }
 }
 
 @media (max-width: 420px) {
