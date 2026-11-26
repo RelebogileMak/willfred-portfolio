@@ -41,8 +41,10 @@ Both use the storage key `willfred-theme`. A theme is only written to storage af
 explicitly toggles it, so the OS `prefers-color-scheme` preference still applies to first-time
 visitors.
 
-When adding a component on a coloured panel (`--lime` / `--violet` / `--coral`), use
-`--card-ink`, not `--ink`: those panels keep their light backgrounds in both themes.
+When adding a component, style its copy with `--text`; that token is the only text colour in
+either theme, so do not introduce another one. Components on a coloured panel (`--lime` /
+`--violet` / `--coral`) instead use `--card-ink`, not `--text`: those panels keep their light
+backgrounds in both themes.
 
 ## Content
 
